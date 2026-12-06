@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = ["crates/dvpl-core"]
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+rust-version = "1.75"
+
+[workspace.dependencies]
+thiserror = "1"
+crc32fast = "1"
