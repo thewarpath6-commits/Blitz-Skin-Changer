@@ -17,6 +17,7 @@ game files, account data, certificates, or extracted commercial assets to this r
 
 - `crates/dvpl-core` — safe DVPL container inspection and validation.
 - `crates/dvpl-inspect` — command-line inspector with optional safe decode-to-new-file.
+- `crates/skin-library` — versioned JSON skin manifests with path-traversal and metadata validation.
 - `docs/RESOURCE-RESEARCH.md` — reproducible resource acquisition/research notes.
 - `data/tanks/` — project-authored tank metadata (no game asset payloads).
 - `tests/fixtures/` — synthetic test fixtures only.
