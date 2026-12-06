@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/dvpl-core", "crates/dvpl-inspect"]
+members = ["crates/dvpl-core", "crates/dvpl-inspect", "crates/skin-library"]
 
 [workspace.package]
 edition = "2021"
@@ -10,3 +10,5 @@ rust-version = "1.75"
 [workspace.dependencies]
 thiserror = "1"
 crc32fast = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
