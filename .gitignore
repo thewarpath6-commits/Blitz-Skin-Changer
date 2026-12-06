@@ -1,0 +1,10 @@
+/target
+.DS_Store
+*.dvpl
+*.dspkg
+*.pvr
+*.dds
+*.sc2
+*.scg
+/local-assets/
+/private-data/
