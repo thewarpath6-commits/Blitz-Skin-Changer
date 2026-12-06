@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101722">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Blitz Skins">
+  <title>Blitz Skin Changer</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">B</div>
+    <div><strong>BLITZ SKIN CHANGER</strong><small>Local skin workshop</small></div>
+    <span class="local-pill">ON DEVICE</span>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">PERSONAL SKIN LIBRARY</p>
+      <h1>Build your<br><span>garage.</span></h1>
+      <p class="muted">Organise custom tank looks and texture references. Your files stay in this browser on this device.</p>
+    </section>
+    <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">NEW ENTRY</p><h2>Create a skin</h2></div><span class="step">01 / 02</span></div>
+      <form id="skin-form">
+        <label>Skin name<input id="skin-name" required maxlength="70" placeholder="e.g. Baba Yaga — custom concept"></label>
+        <label>Tank identifier<input id="tank-id" required maxlength="80" placeholder="e.g. ussr-is-7"></label>
+        <label>Notes<textarea id="skin-notes" rows="2" maxlength="500" placeholder="Describe the look or texture set"></textarea></label>
+        <label class="upload" for="texture-files"><span class="upload-icon">＋</span><strong>Add texture images</strong><small>PNG, JPG, WebP · multiple files allowed</small><input id="texture-files" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
+        <div id="selected-files" class="selected-files">No images selected</div>
+        <button class="primary" type="submit">Add to my library <span>→</span></button>
+      </form>
+    </section>
+    <section class="library">
+      <div class="section-head"><div><p class="eyebrow">YOUR COLLECTION</p><h2>Skin library <span id="skin-count" class="count">0</span></h2></div><button id="export-all" class="quiet" type="button">Export JSON ↗</button></div>
+      <div id="empty-state" class="empty"><div class="empty-art">✳</div><strong>Your garage is empty</strong><p>Add your first skin concept above. Images are stored locally in this browser.</p></div>
+      <div id="skin-list" class="skin-list"></div>
+    </section>
+    <footer><span>BLITZ SKIN CHANGER · LOCAL WORKSPACE</span><span id="storage-status">Checking storage…</span></footer>
+  </main>
+  <dialog id="preview-dialog"><button class="dialog-close" id="close-preview" aria-label="Close">×</button><div id="preview-content"></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
