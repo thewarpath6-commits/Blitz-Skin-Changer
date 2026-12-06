@@ -44,7 +44,7 @@ fn run() -> Result<(), String> {
         Compression::None => "none".to_string(),
         Compression::Lz4 => "LZ4".to_string(),
         Compression::Lz4Hc => "LZ4-HC".to_string(),
-        Compression::Rfc1951 => "RFC1951 (identified; decode unsupported)".to_string(),
+        Compression::Rfc1951 => "RFC1951 (Deflate)".to_string(),
         Compression::Unknown(value) => format!("unknown ({value})"),
     };
 
