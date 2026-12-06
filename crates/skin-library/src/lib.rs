@@ -70,8 +70,7 @@ impl SkinManifest {
 
     pub fn to_json_pretty(&self) -> Result<String, ManifestError> {
         self.validate()?;
-        serde_json::to_string_pretty(self)
-            .map_err(|error| ManifestError::Json(error.to_string()))
+        serde_json::to_string_pretty(self).map_err(|error| ManifestError::Json(error.to_string()))
     }
 
     pub fn validate(&self) -> Result<(), ManifestError> {
@@ -116,9 +115,9 @@ fn is_safe_relative_path(value: &str) -> bool {
     }
     let path = Path::new(value);
     !path.is_absolute()
-        && path.components().all(|component| {
-            matches!(component, Component::Normal(_))
-        })
+        && path
+            .components()
+            .all(|component| matches!(component, Component::Normal(_)))
 }
 
 #[cfg(test)]
@@ -186,9 +185,6 @@ mod tests {
     fn rejects_unknown_schema_version() {
         let mut manifest = valid_manifest();
         manifest.schema_version = 99;
-        assert_eq!(
-            manifest.validate(),
-            Err(ManifestError::SchemaVersion(99))
-        );
+        assert_eq!(manifest.validate(), Err(ManifestError::SchemaVersion(99)));
     }
 }
