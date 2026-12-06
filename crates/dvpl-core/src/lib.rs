@@ -2,6 +2,7 @@
 //! Footer layout: input size, stored/compressed size, CRC32 of stored block,
 //! compression type, then ASCII "DVPL". See docs/RESOURCE-RESEARCH.md.
 
+use std::io::Read;
 use thiserror::Error;
 
 const FOOTER_LEN: usize = 20;
@@ -53,6 +54,8 @@ pub enum DvplError {
     OutputSizeMismatch,
     #[error("LZ4 decompression failed")]
     Lz4,
+    #[error("RFC1951 decompression failed")]
+    Deflate,
 }
 
 fn u32le(bytes: &[u8], offset: usize) -> u32 {
@@ -97,8 +100,7 @@ pub fn inspect(data: &[u8]) -> Result<DvplInfo, DvplError> {
     })
 }
 
-/// Decode compression types 0 (none), 1 (LZ4 block), and 2 (LZ4-HC block).
-/// RFC1951 is identified but intentionally not decoded yet.
+/// Decode supported DVPL payloads, limiting RFC1951 output to the declared size.
 pub fn decode(data: &[u8]) -> Result<Vec<u8>, DvplError> {
     let info = inspect(data)?;
     let payload = &data[info.payload_range];
@@ -109,7 +111,15 @@ pub fn decode(data: &[u8]) -> Result<Vec<u8>, DvplError> {
         Compression::Lz4 | Compression::Lz4Hc => {
             lz4_flex::block::decompress(payload, expected).map_err(|_| DvplError::Lz4)?
         }
-        Compression::Rfc1951 => return Err(DvplError::UnsupportedCompression(3)),
+        Compression::Rfc1951 => {
+            let decoder = flate2::read::DeflateDecoder::new(payload);
+            let mut limited = decoder.take(info.input_size as u64 + 1);
+            let mut output = Vec::with_capacity(expected.min(8 * 1024 * 1024));
+            limited
+                .read_to_end(&mut output)
+                .map_err(|_| DvplError::Deflate)?;
+            output
+        }
         Compression::Unknown(value) => return Err(DvplError::UnsupportedCompression(value)),
     };
 
@@ -122,6 +132,8 @@ pub fn decode(data: &[u8]) -> Result<Vec<u8>, DvplError> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use flate2::{write::DeflateEncoder, Compression as DeflateLevel};
+    use std::io::Write;
 
     fn fixture(payload: &[u8], input_size: u32, kind: u32) -> Vec<u8> {
         let mut bytes = payload.to_vec();
@@ -139,6 +151,26 @@ mod tests {
         let info = inspect(&bytes).unwrap();
         assert_eq!(info.compression, Compression::None);
         assert_eq!(decode(&bytes).unwrap(), b"synthetic test");
+    }
+
+    #[test]
+    fn decodes_rfc1951_fixture() {
+        let original = b"synthetic RFC1951 payload for unit testing";
+        let mut encoder = DeflateEncoder::new(Vec::new(), DeflateLevel::default());
+        encoder.write_all(original).unwrap();
+        let compressed = encoder.finish().unwrap();
+        let bytes = fixture(&compressed, original.len() as u32, 3);
+        assert_eq!(decode(&bytes).unwrap(), original);
+    }
+
+    #[test]
+    fn rejects_rfc1951_output_larger_than_declared_size() {
+        let original = b"payload larger than declared";
+        let mut encoder = DeflateEncoder::new(Vec::new(), DeflateLevel::default());
+        encoder.write_all(original).unwrap();
+        let compressed = encoder.finish().unwrap();
+        let bytes = fixture(&compressed, 4, 3);
+        assert_eq!(decode(&bytes), Err(DvplError::OutputSizeMismatch));
     }
 
     #[test]
