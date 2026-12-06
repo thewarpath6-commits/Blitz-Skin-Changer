@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/dvpl-core"]
+members = ["crates/dvpl-core", "crates/dvpl-inspect"]
 
 [workspace.package]
 edition = "2021"
