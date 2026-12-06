@@ -38,3 +38,18 @@ cargo clippy --workspace --all-targets -- -D warnings
 The initial repository scaffold is being established. Format support will be added only with
 documented, testable specifications and synthetic fixtures. A parser recognizing a file
 signature is not proof that the full asset format is supported.
+
+
+## iPad web app (first usable UI)
+
+The `app/` directory contains a local-first PWA shell for Safari:
+- Create skin entries with a tank identifier and notes.
+- Import multiple PNG, JPEG, or WebP reference textures.
+- Preview images and inspect their dimensions.
+- Store entries and image data in browser IndexedDB.
+- Export one skin manifest or the full local library as JSON.
+- Cache the application shell for offline reopening after its first successful load.
+
+To run locally, serve the repository's `app/` directory over HTTP (for example with any static file server) and open its URL in Safari. For an iPad home-screen shortcut, use Safari's Share menu and choose Add to Home Screen.
+
+This is a local organiser and preview tool, not a game patcher. It does not access or modify the installed WoT Blitz app. The first UI version stores images in the browser's site storage; clearing Safari website data can erase that local library, so export backups regularly.
