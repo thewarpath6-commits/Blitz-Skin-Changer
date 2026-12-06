@@ -1,0 +1,9 @@
+{
+  "name": "Blitz Skin Changer",
+  "short_name": "Blitz Skins",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b111a",
+  "theme_color": "#101722",
+  "description": "A local workshop for organising custom tank skin texture concepts."
+}
