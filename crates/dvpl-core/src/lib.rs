@@ -56,7 +56,11 @@ pub enum DvplError {
 }
 
 fn u32le(bytes: &[u8], offset: usize) -> u32 {
-    u32::from_le_bytes(bytes[offset..offset + 4].try_into().expect("fixed footer slice"))
+    u32::from_le_bytes(
+        bytes[offset..offset + 4]
+            .try_into()
+            .expect("fixed footer slice"),
+    )
 }
 
 /// Parse and validate the footer and stored payload checksum.
